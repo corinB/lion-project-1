@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: project_jpa
+
+  datasource:
+    url: your-url
+    username: your-name
+    password: your-password
+    driver-class-name: your-driver-class-name
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true

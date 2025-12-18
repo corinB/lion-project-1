@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  jpa-front:
+    # 1. Docker Hub에서 이미지를 받아오려면 아래 image 주석 해제 및 build 주석 처리
+    image: qor7777777/p1-front:latest
+    
+    # 2. EC2에서 직접 코드를 받아 빌드하려면 아래 build 주석 해제
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    #   args:
+    #     - VITE_API_BASE_URL=/
+    
+    container_name: jpa-front-container
+    ports:
+      - "80:80"
+    restart: always
+    
+    # [핵심] 호스트(EC2)의 8080 포트(백엔드)와 통신하기 위한 설정
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      
+    # Nginx 설정을 밖으로 뺐습니다. (수정 용이성)
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf

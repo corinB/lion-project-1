@@ -1,0 +1,74 @@
+# ============================================================
+# application-docker.yaml - Docker Profile Configuration
+# ============================================================
+# This configuration is activated when SPRING_PROFILES_ACTIVE=docker
+# It connects to the host MySQL instance instead of localhost
+# ============================================================
+
+spring:
+  application:
+    name: project_jpa
+
+  # ========================================
+  # DataSource Configuration
+  # ========================================
+  datasource:
+    # Connect to host MySQL via host.docker.internal
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://host.docker.internal:3307/jp}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ========================================
+  # JPA/Hibernate Configuration
+  # ========================================
+  jpa:
+    hibernate:
+      # Use 'update' for development, 'validate' for production
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+
+    # Disable SQL logging in Docker (reduce log noise)
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+
+    properties:
+      hibernate:
+        # Disable SQL formatting for better performance
+        format_sql: false
+
+        # Use MySQL dialect
+        dialect: org.hibernate.dialect.MySQLDialect
+
+# ========================================
+# Swagger/OpenAPI Configuration
+# ========================================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    display-request-duration: true
+    groups-order: DESC
+    operations-sorter: alpha
+    tags-sorter: alpha
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+# ========================================
+# Logging Configuration (Optional)
+# ========================================
+logging:
+  level:
+    root: INFO
+    org.example.project_jpa: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+
+# ========================================
+# Notes:
+# ========================================
+# 1. This profile connects to host MySQL on port 3307
+# 2. host.docker.internal is handled by docker-compose extra_hosts
+# 3. Environment variables can override all settings
+# 4. For production, set ddl-auto to 'validate' and show-sql to false

@@ -1,0 +1,59 @@
+# ============================================================
+# docker-compose.yml - Spring Boot JPA Project
+# ============================================================
+# This configuration runs Spring Boot in a container while
+# connecting to the existing MySQL instance on host:3307
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ========================================
+  # Spring Boot Application
+  # ========================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: project-jpa-app
+    ports:
+      - "8080:8080"
+    environment:
+      # Database connection (points to host MySQL)
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3307/jp
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root1234
+
+      # JPA/Hibernate settings
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+
+      # Spring profile (optional)
+      SPRING_PROFILES_ACTIVE: docker
+    extra_hosts:
+      # This allows Docker containers to access host services
+      # Required for Linux, Windows/Mac have this by default
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+# ========================================
+# Networks
+# ========================================
+networks:
+  app-network:
+    driver: bridge
+
+# ========================================
+# Notes:
+# ========================================
+# 1. MySQL runs on host (localhost:3307), not in Docker
+# 2. host.docker.internal allows container to access host MySQL
+# 3. Ensure MySQL is running before starting this container
+# 4. Data persists in host MySQL database
+#
+# Quick Start:
+#   docker-compose up --build    # Build and start
+#   docker-compose down          # Stop
+#   docker-compose logs -f app   # View logs

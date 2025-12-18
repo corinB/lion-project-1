@@ -1,0 +1,67 @@
+# ============================================================
+# .dockerignore - Exclude files from Docker build context
+# ============================================================
+# This reduces build context size and speeds up Docker builds
+# ============================================================
+
+# Build outputs
+build/
+bin/
+.gradle/
+target/
+out/
+
+# IDE configurations
+.idea/
+.vscode/
+.eclipse/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# Documentation (except essential ones)
+*.md
+!README.md
+!CLAUDE.md
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Environment and local configs
+.env
+.env.local
+.env.*.local
+application-local.yaml
+application-local.yml
+
+# Test data (not needed in container)
+insert_test_data.sql
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Docker files (no need to copy into image)
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+
+# Plans and documentation
+.claude/
